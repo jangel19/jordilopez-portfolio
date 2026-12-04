@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0e27" />
+    <title>BNO055 IMU board integration | Jordi Lopez</title>
+    <meta name="description" content="I wired the board, wrote the I²C and TCP streaming code, and ran calibration for live yaw, pitch, and roll plots." />
+    <link rel="canonical" href="https://jordi-lopez.dev/research/imu-testbed/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jordi-lopez.dev/research/imu-testbed/" />
+    <meta property="og:title" content="BNO055 IMU board integration | Jordi Lopez" />
+    <meta property="og:description" content="I wired the board, wrote the I²C and TCP streaming code, and ran calibration for live yaw, pitch, and roll plots." />
+    <meta property="og:image" content="https://jordi-lopez.dev/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jordi Lopez. Firmware, wearables, and edge AI. INT8 fault research, Owell scheduled valve control, and PhysioRecovery for Garmin." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BNO055 IMU board integration | Jordi Lopez" />
+    <meta name="twitter:description" content="I wired the board, wrote the I²C and TCP streaming code, and ran calibration for live yaw, pitch, and roll plots." />
+    <meta name="twitter:image" content="https://jordi-lopez.dev/social-preview.png" />
+    <meta name="twitter:image:alt" content="Jordi Lopez. Firmware, wearables, and edge AI. INT8 fault research, Owell scheduled valve control, and PhysioRecovery for Garmin." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=optional" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-_hUCtzFR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DjBtipLn.css">
+  </head>
+  <body>
+    <div id="root" data-path="/research/imu-testbed/"><a href="#main-content" class="skip-link">Skip to content</a><header class="site-header shell"><a class="site-name" href="/">Jordi Lopez <span aria-hidden="true">/</span></a><nav class="section-nav" aria-label="Main navigation"><a href="/#featured">Featured</a><a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#projects">Selected work</a><a href="/#about">About</a><a href="/#contact">Contact</a><a class="button secondary nav-resume" href="/Jordi_Lopez_Resume.pdf">Resume</a></nav></header><main id="main-content" tabindex="-1"><article class="detail shell"><a class="back-link" href="/#imu-testbed-card">Back to selected work</a><header class="detail-heading research-detail-heading"><h1>BNO055 IMU board integration</h1></header><div class="detail-content"><aside class="detail-meta" aria-label="Project information"><section class="detail-block"><h2>Type</h2><p>Research</p></section><section class="detail-block"><h2>Program</h2><p>CACT / RAMP · UMass Lowell · Team of three</p></section><section class="detail-block"><h2>Role</h2><p>Undergraduate Research Assistant</p></section><section class="detail-block"><h2>Dates</h2><p>Spring 2026</p></section><section class="detail-block"><h2>Technologies</h2><ul class="tech-list"><li>BNO055</li><li>Radxa Zero 3</li><li>I²C</li><li>TCP</li><li>Python</li></ul></section></aside><div class="detail-reading"><div class="detail-narrative"><section class="detail-block"><h2>My role</h2><p>I wired the board, wrote the I²C and TCP streaming code, and ran calibration. Two teammates performed the testing under faculty mentors.</p></section><section class="detail-block"><h2>Approach</h2><p>The BNO055 ran in its built-in NDOF sensor-fusion mode. The Radxa Zero 3 read yaw, pitch, and roll over I²C, subtracted each angle’s 200-sample rolling mean once the window filled, and streamed the corrected readings over TCP for live plots.</p></section><section class="detail-block"><h2>Results</h2><p>The calibration comparison used an iPhone running Sensor Logger as the reference. The poster’s separate heading-drift trace stays flat at the plotted resolution for about 37 seconds. Its motion trial also shows abrupt heading jumps and roll and pitch offsets, so the flat drift trace should not be generalized to motion.</p></section></div><section class="detail-feature detail-poster" id="poster"><div class="poster-credit"><h2>Research poster</h2><p><cite>Design of a Robotic Testbed for Measurement and Analysis of Yaw, Pitch and Roll</cite></p><p>Destinee Jeanty, Hanika Purohit, and Jordi Lopez. Faculty mentors were Charles Thompson, Kavitha Chandra, and Caitlin Morris.</p><p>Center for Advanced Computation and Telecommunications (CACT) and Research, Academics, and Mentoring Pathways (RAMP), UMass Lowell.</p><p><a href="/imu%20research.jpeg">Open full-size poster</a></p></div><figure class="research-poster"><div class="poster-crop"><img src="/imu%20research.jpeg" alt="Three calibration plots comparing phone and BNO055 measurements for yaw, roll, and pitch." width="1440" height="1920" loading="lazy"/></div></figure></section><div class="detail-source"><a class="button secondary" href="https://github.com/jangel19/BNO055-IMU-Sensor-w-Radxa-Zero-3w-Integration-Guide">Integration guide on GitHub</a></div></div></div></article></main><footer class="shell site-footer">© 2026 Jordi Lopez</footer></div>
+  </body>
+</html>

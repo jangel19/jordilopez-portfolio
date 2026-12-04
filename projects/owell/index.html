@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0e27" />
+    <title>Owell | Jordi Lopez</title>
+    <meta name="description" content="Prototype. Four-valve irrigation controller with weekly programs that run locally on an ESP32-S3." />
+    <link rel="canonical" href="https://jordi-lopez.dev/projects/owell/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jordi-lopez.dev/projects/owell/" />
+    <meta property="og:title" content="Owell | Jordi Lopez" />
+    <meta property="og:description" content="Prototype. Four-valve irrigation controller with weekly programs that run locally on an ESP32-S3." />
+    <meta property="og:image" content="https://jordi-lopez.dev/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jordi Lopez. Firmware, wearables, and edge AI. INT8 fault research, Owell scheduled valve control, and PhysioRecovery for Garmin." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Owell | Jordi Lopez" />
+    <meta name="twitter:description" content="Prototype. Four-valve irrigation controller with weekly programs that run locally on an ESP32-S3." />
+    <meta name="twitter:image" content="https://jordi-lopez.dev/social-preview.png" />
+    <meta name="twitter:image:alt" content="Jordi Lopez. Firmware, wearables, and edge AI. INT8 fault research, Owell scheduled valve control, and PhysioRecovery for Garmin." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=optional" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-_hUCtzFR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DjBtipLn.css">
+  </head>
+  <body>
+    <div id="root" data-path="/projects/owell/"><a href="#main-content" class="skip-link">Skip to content</a><header class="site-header shell"><a class="site-name" href="/">Jordi Lopez <span aria-hidden="true">/</span></a><nav class="section-nav" aria-label="Main navigation"><a href="/#featured">Featured</a><a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#projects">Selected work</a><a href="/#about">About</a><a href="/#contact">Contact</a><a class="button secondary nav-resume" href="/Jordi_Lopez_Resume.pdf">Resume</a></nav></header><main id="main-content" tabindex="-1"><article class="detail shell"><a class="back-link" href="/#featured">Back to featured work</a><header class="detail-heading"><h1>Owell</h1></header><div class="detail-content"><aside class="detail-meta" aria-label="Project information"><section class="detail-block"><h2>Status</h2><p class="status" data-tone="active">Prototype</p></section><section class="detail-block"><h2>Type</h2><p>Irrigation automation startup</p></section><section class="detail-block"><h2>Role</h2><p>Co-founder</p></section><section class="detail-block"><h2>Dates</h2><p>June 2026 – Present</p></section><section class="detail-block"><h2>Technologies</h2><ul class="tech-list"><li>ESP32-S3</li><li>Go</li><li>Postgres</li><li>MQTT</li><li>SwiftUI</li></ul></section></aside><div class="detail-reading"><section class="detail-feature owell-architecture"><h2>System architecture</h2><figure class="architecture"><ol class="architecture-nodes" aria-label="Owell system architecture"><li class="architecture-node"><div class="architecture-copy"><strong>SwiftUI app</strong><p>SwiftUI client for sign-in, manual valve commands, program editing, and valve on/off status.</p></div><span class="architecture-connection" aria-hidden="true">⇄</span></li><li class="architecture-node"><div class="architecture-copy"><strong>Go backend</strong><p>Go backend relays valve commands, weekly programs, and valve status between the app and device over MQTT.</p></div><span class="architecture-connection" aria-hidden="true">⇄</span></li><li class="architecture-node"><div class="architecture-copy"><strong>ESP32-S3</strong><p>ESP32-S3 switches four valve outputs, runs stored weekly programs, and reports valve on/off state.</p></div></li></ol><figcaption>Programs and manual commands go to the device. Valve on/off state comes back.</figcaption></figure></section><div class="detail-narrative"><section class="detail-block"><h2>My role</h2><p>I wrote the ESP32-S3 firmware, Go backend, and SwiftUI app. I own hardware testing. My co-founder designed the hardware.</p></section><section class="detail-block"><h2>Offline scheduling</h2><p>The controller executes previously received weekly programs locally, including when the network is unavailable.</p></section><section class="detail-block"><h2>Validation</h2><p>All 60 registered firmware tests passed. The backend suite was run with Go’s race detector. End-to-end hardware validation is pending.</p></section><section class="detail-block"><h2>Source access</h2><p>Owell’s product code is kept in a private repository.</p></section></div></div></div></article></main><footer class="shell site-footer">© 2026 Jordi Lopez</footer></div>
+  </body>
+</html>
