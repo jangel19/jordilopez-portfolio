@@ -1,4 +1,4 @@
-import { imuProject } from '../data/projects.js';
+import { imuProject, selectedProjects } from '../data/projects.js';
 import { FaultMetrics, FaultPropagation, OwellArchitecture, RecoveryMath } from './InstrumentVisuals.jsx';
 
 const imuPoster = '/imu%20research.jpeg';
@@ -8,12 +8,14 @@ export default function ProjectDetail({ project }) {
   const isFault = project.id === 'fault-injection';
   const isOwell = project.id === 'owell';
   const isRecovery = project.id === 'physiorecovery';
+  const isSelected = selectedProjects.includes(project);
+  const backHref = isImu ? '/#imu-testbed-card' : isSelected ? '/#projects' : '/#featured';
   const roleSection = ['My role', project.role];
   const sections = [
-    ...(isImu ? [roleSection] : []),
+    ...(isSelected ? [roleSection] : []),
     ['Problem', project.problem],
     ['Approach', project.approach],
-    ...(!isImu ? [roleSection] : []),
+    ...(!isSelected ? [roleSection] : []),
     ['Results', project.result],
     ['What this means for edge deployment', project.takeaway],
     ...(project.details ?? []),
@@ -21,9 +23,7 @@ export default function ProjectDetail({ project }) {
 
   return (
     <article className="detail shell">
-      {project.id === 'vita-health' ? <a className="back-link" href="/#projects">Back to selected work</a> : (
-        <a className="back-link" href={isImu ? '/#imu-testbed-card' : '/#featured'}>{isImu ? 'Back to selected work' : 'Back to featured work'}</a>
-      )}
+      <a className="back-link" href={backHref}>{isSelected ? 'Back to selected work' : 'Back to featured work'}</a>
       <header className={isImu ? 'detail-heading research-detail-heading' : 'detail-heading'}>
         <h1>{project.title}</h1>
       </header>
@@ -62,11 +62,11 @@ export default function ProjectDetail({ project }) {
             <h2>Technologies</h2>
             <ul className="tech-list">{project.tech.map((tag) => <li key={tag}>{tag}</li>)}</ul>
           </section>
-          {project.github && (
+          {!isSelected && project.github && (
             <section className="detail-block">
               <h2>Links</h2>
               <ul className="detail-links">
-                <li><a href={project.github}>{isImu ? 'Radxa and BNO055 integration guide on GitHub' : 'Repository on GitHub'}</a></li>
+                <li><a href={project.github}>Repository on GitHub</a></li>
                 {project.references?.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}
               </ul>
             </section>
@@ -111,6 +111,13 @@ export default function ProjectDetail({ project }) {
                 </div>
               </figure>
             </section>
+          )}
+          {isSelected && project.github && (
+            <div className="detail-source">
+              <a className="button secondary" href={project.github}>
+                {isImu ? 'Integration guide on GitHub' : 'View repository on GitHub'}
+              </a>
+            </div>
           )}
         </div>
       </div>

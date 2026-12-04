@@ -12,7 +12,7 @@ export const directLinks = [
   ['LinkedIn', 'https://linkedin.com/in/jordi-lopez-cs'],
 ];
 
-export const contactEmail = 'lopesjordi0@gmail.com';
+export const contactEmail = 'jordi.lopez.eng@gmail.com';
 
 export const faultResearch = {
   id: 'fault-injection',
@@ -55,13 +55,14 @@ export const owell = {
 const physioRecovery = {
   id: 'physiorecovery',
   title: 'PhysioRecovery',
-  status: 'Development stopped',
-  statusTone: 'inactive',
+  status: 'Original design stopped · Later prototype in progress',
+  statusTone: 'active',
   image: { src: '/recovery.webp', alt: 'Garmin Connect IQ simulator showing a recovery score of 75', width: 800, height: 986 },
-  summary: 'Garmin Connect IQ prototype with a recovery score weighted 50% HRV, 25% Body Battery, and 25% resting heart-rate deviation. The overnight-HRV design stopped because the public SDK does not expose Garmin’s overnight HRV Status.',
-  role: 'I designed the score and implemented the Monkey C prototype.',
+  summary: 'Garmin Connect IQ prototype with a recovery score weighted 50% HRV, 25% Body Battery, and 25% resting heart-rate deviation.',
+  roleLabel: 'Score design and Monkey C implementation',
   details: [
-    ['What I validated', 'The simulator exercised the scoring and app flow with fixtures, including missing daily inputs. I stopped the original overnight-HRV design because the public SDK does not expose Garmin’s overnight HRV Status. A later local prototype measures morning RMSSD from live beat intervals, a different signal. The simulator checks do not establish on-watch sensor quality or validate the recovery score.'],
+    ['What I validated', 'I ran the scoring and app flow in the Connect IQ simulator against recorded test inputs, including days with missing data. The logic ran end to end in simulation. On-watch sensor quality and how closely the score tracks recovery remain unverified.'],
+    ['Why the design changed', 'I stopped the original design because it needed Garmin’s overnight HRV Status, which the public SDK does not expose. A later prototype computes morning RMSSD from live beat intervals. It measures a different signal and still needs validation.'],
   ],
   references: [
     ['Connect IQ SensorHistory documentation', 'https://developer.garmin.com/connect-iq/api-docs/Toybox/SensorHistory.html'],
@@ -88,14 +89,14 @@ const vitaProject = {
 
 export const imuProject = {
   id: 'imu-testbed',
-  title: 'Robotic IMU testbed',
+  title: 'BNO055 IMU board integration',
   dates: 'Spring 2026',
   type: 'Research',
   program: 'CACT / RAMP · UMass Lowell · Team of three',
   roleLabel: 'Undergraduate Research Assistant',
-  summary: 'I built the BNO055 testbed, from wiring and streaming code to calibration and live yaw, pitch, and roll plots.',
+  summary: 'I wired the board, wrote the I²C and TCP streaming code, and ran calibration for live yaw, pitch, and roll plots.',
   approach: 'The BNO055 ran in its built-in NDOF sensor-fusion mode. The Radxa Zero 3 read yaw, pitch, and roll over I²C, subtracted each angle’s 200-sample rolling mean once the window filled, and streamed the corrected readings over TCP for live plots.',
-  role: 'I wired the testbed, wrote its code, ran calibration, and produced the plots. Two teammates performed the testing under faculty mentors.',
+  role: 'I wired the board, wrote the I²C and TCP streaming code, and ran calibration. Two teammates performed the testing under faculty mentors.',
   result: 'The calibration comparison used an iPhone running Sensor Logger as the reference. The poster’s separate heading-drift trace stays flat at the plotted resolution for about 37 seconds. Its motion trial also shows abrupt heading jumps and roll and pitch offsets, so the flat drift trace should not be generalized to motion.',
   tech: ['BNO055', 'Radxa Zero 3', 'I²C', 'TCP', 'Python'],
   github: `${github}/BNO055-IMU-Sensor-w-Radxa-Zero-3w-Integration-Guide`,
@@ -104,18 +105,55 @@ export const imuProject = {
 export const projectPath = (project) => project.id === imuProject.id ? '/research/imu-testbed/' : `/projects/${project.id}/`;
 
 export const selectedProjects = [
-  { ...imuProject, href: projectPath(imuProject) },
-  { ...vitaProject, href: projectPath(vitaProject) },
-  { id: 'sleepmaxxing', title: 'Sleepmaxxing', summary: 'A local C++ tool that computes a 0–100 recovery score and explains its inputs. It uses mlpack ridge regression with Armadillo feature matrices to forecast the change in median HRV over the next seven days.', github: `${github}/sleepmaxxing` },
-  { id: 'coal2core', title: 'Coal2Core', summary: 'Ranking retiring U.S. coal plants for SMR conversion (Tufts Datathon — Most Innovative Idea).', github: `${github}/coal2core-ml-pipeline` },
-  { id: 'securedrop', title: 'SecureDrop', summary: 'Secure file transfer in C++ with OpenSSL and custom binary protocol.', github: `${github}/SecureDrop` },
-  { id: 'beforeyougo', title: 'BeforeYouGo', summary: 'Apple Health data review and appointment prep on iOS (3rd place, Vital Hacks 2026).', github: `${github}/beforeyougo` },
-  { id: 'aim-flow', title: 'AIM Flow', summary: 'Open-source, local speech-to-text for macOS, Windows, and Linux. A hotkey starts dictation and inserts the transcript into the active app.', github: `${github}/aim-flow` },
+  imuProject,
+  vitaProject,
+  {
+    id: 'sleepmaxxing',
+    title: 'Sleepmaxxing',
+    roleLabel: 'Recovery scoring and ML pipeline',
+    summary: 'A local C++ tool that scores recovery and forecasts weekly changes in heart-rate variability (HRV) from wearable data.',
+    role: 'I built the local C++ pipeline that reads daily wearable CSVs, computes a 0–100 recovery score, and explains which inputs drove it. I also implemented the weekly HRV prediction pipeline.',
+    approach: 'I used Armadillo to prepare and standardize feature vectors, then trained an mlpack ridge regression model to predict the change in median HRV over the next seven days.',
+    tech: ['C++', 'mlpack', 'Armadillo', 'Ridge regression'],
+    github: `${github}/sleepmaxxing`,
+  },
+  {
+    id: 'coal2core',
+    title: 'Coal2Core',
+    roleLabel: 'Site-suitability modeling',
+    summary: 'Ranking retiring U.S. coal plants as potential sites for small modular reactors.',
+    role: 'I built the site-suitability model and compared it with Elastic Net and polynomial Lasso. My teammates led the uncertainty analysis and map visualization.',
+    approach: 'I used support vector regression with a radial basis function kernel to score sites using factors such as seismic risk, population density, and proximity to cooling water. Nested cross-validation kept model tuning separate from evaluation.',
+    result: 'Our team earned Most Innovative Idea at the Tufts Datathon.',
+    tech: ['Python', 'scikit-learn', 'pandas', 'Support vector regression', 'Nested cross-validation'],
+    github: `${github}/coal2core-ml-pipeline`,
+  },
+  {
+    id: 'securedrop',
+    title: 'SecureDrop',
+    roleLabel: 'Authentication and file transfer',
+    summary: 'A computer security course project for transferring files between clients over TCP.',
+    role: 'I implemented registration and login in Python, then rebuilt the file transfer layer in C++ with OpenSSL and integrated it into the team’s command-line interface.',
+    approach: 'The C++ client and server used TCP sockets and a custom binary protocol. I tested repeated transfers across Docker containers.',
+    tech: ['C++', 'Python', 'OpenSSL', 'TCP sockets', 'Docker'],
+    github: `${github}/SecureDrop`,
+  },
+  {
+    id: 'beforeyougo',
+    title: 'BeforeYouGo',
+    roleLabel: 'iOS development and HealthKit integration',
+    summary: 'An iOS app for reviewing Apple Health data and preparing for appointments.',
+    role: 'I built the SwiftUI app structure and navigation, integrated Apple Health through HealthKit, and worked on syncing data to our team’s backend.',
+    approach: 'The iOS client requested HealthKit permissions, read metrics such as heart rate, steps, and sleep, and showed them in the app.',
+    result: 'Our team placed third at Vital Hacks 2026.',
+    tech: ['Swift', 'SwiftUI', 'HealthKit', 'URLSession'],
+    github: `${github}/beforeyougo`,
+  },
 ];
 
 export const pages = [
   { path: '/', title: siteTitle, description: siteDescription },
-  ...[...featuredProjects, vitaProject, imuProject].map((project) => ({
+  ...[...featuredProjects, ...selectedProjects].map((project) => ({
     path: projectPath(project),
     title: `${project.title} | Jordi Lopez`,
     description: project.status ? `${project.status}. ${project.summary}` : project.summary,
@@ -169,12 +207,15 @@ export const experiences = [
   },
   {
     organization: 'A.I.M.',
+    organizationUrl: 'https://aimsociety.org/',
+    link: [`${github}/aim-flow`, 'AIM Flow on GitHub'],
     role: 'VP & Co-founder',
     detail: 'Artificial Intelligence Multidisciplinary Society, UMass Lowell · March 2026 – Present',
     summary: 'Co-founded a cross-disciplinary AI organization. In early December 2026 led a portfolio workshop that helped 75+ students (engineering, finance, and business majors) build their own portfolios.',
     points: [
       'Lead technical workshops on AI applications in wearable health technology and organize talks with industry professionals.',
       'Coordinate development of an AI-powered course advisor for UMass Lowell students.',
+      'Built AIM Flow so students could use a free alternative to Wispr Flow for voice dictation.',
     ],
   },
   {

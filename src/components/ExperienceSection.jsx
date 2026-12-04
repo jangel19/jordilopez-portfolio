@@ -8,7 +8,9 @@ export default function ExperienceSection() {
         {experiences.map((item) => (
           <li className="timeline-entry" key={item.organization}>
             <div className="timeline-heading">
-              <h3>{item.organization}</h3>
+              <h3>
+                {item.organizationUrl ? <a href={item.organizationUrl}>{item.organization}</a> : item.organization}
+              </h3>
               <p>{item.role}</p>
               <p className="meta">{item.detail}</p>
             </div>

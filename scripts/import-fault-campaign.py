@@ -40,6 +40,18 @@ weights = {
 }
 assert weights.keys() == tensor_depth.keys()
 
+cell_draws = Counter()
+cell_harm = Counter()
+for row in faults:
+    key = (row["op"], row["bit"])
+    cell_draws[key] += 1
+    cell_harm[key] += event_count(row, "transition_correct_to_wrong")
+stored_bits = sum(weights[op] for op, _ in cell_draws)
+random_flip_rate_all = sum(
+    Decimal(weights[op] * cell_harm[(op, bit)]) / (draws * len(predictions))
+    for (op, bit), draws in cell_draws.items()
+) / stored_bits
+
 buckets = []
 for depth in depths:
     group = [row for row in faults if row["depth"] == depth]
@@ -60,6 +72,7 @@ summary = {
     "cleanCorrect": correct,
     "tensors": len(tensor_depth),
     "bits": len({row["bit"] for row in faults}),
+    "randomFlipRateAll": float(random_flip_rate_all),
     "earlyWeights": sum(n for op, n in weights.items() if tensor_depth[op] == "stem_early"),
     "totalWeightBytes": sum(weights.values()),  # One byte per INT8 weight.
     "buckets": buckets,

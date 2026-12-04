@@ -6,7 +6,7 @@ import LandingSection from './components/LandingSection.jsx';
 import ProjectCard from './components/ProjectCard.jsx';
 import ProjectDetail from './components/ProjectDetail.jsx';
 import SiteHeader from './components/SiteHeader.jsx';
-import { featuredProjects, pages, selectedProjects, skills } from './data/projects.js';
+import { featuredProjects, pages, projectPath, selectedProjects, skills } from './data/projects.js';
 
 const legacyAnchors = {
   builds: 'projects', work: 'projects', wearables: 'projects', AboutSection: 'about',
@@ -61,7 +61,7 @@ function Home() {
           <ul className="selected-list">
             {selectedProjects.map((project) => (
               <li id={project.id === 'imu-testbed' ? 'imu-testbed-card' : project.id} key={project.id}>
-                <h3><a href={project.href ?? project.github}>{project.title}</a></h3>
+                <h3><a href={projectPath(project)}>{project.title}</a></h3>
                 <p>{project.summary}</p>
               </li>
             ))}

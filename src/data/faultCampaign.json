@@ -4,6 +4,7 @@
   "cleanCorrect": 32,
   "tensors": 55,
   "bits": 8,
+  "randomFlipRateAll": 0.0005489828468084635,
   "earlyWeights": 21064,
   "totalWeightBytes": 721032,
   "buckets": [

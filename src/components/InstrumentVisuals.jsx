@@ -18,6 +18,10 @@ const propagationNames = {
 const percent = (rate) => rate === 0 ? '0%' : `${(rate * 100).toFixed(2)}%`;
 const number = new Intl.NumberFormat('en-US');
 const signRate = ({ signTrials, signHarm }) => signHarm / (signTrials * campaign.cleanCorrect);
+const baselinePercent = (rate) => `${(rate * 100).toFixed(3)}%`;
+const randomRateCleanCorrect = campaign.randomFlipRateAll * campaign.images / campaign.cleanCorrect;
+const earlySignRate = signRate(campaign.buckets.find(({ depth }) => depth === 'stem_early'));
+const earlyToRandomRatio = Math.round(earlySignRate / randomRateCleanCorrect / 5) * 5;
 
 export function FaultMetrics({ detail = false }) {
   const rows = detail ? campaign.buckets : campaign.buckets.filter(({ depth }) => ['stem_early', 'middle', 'head_only'].includes(depth));
@@ -44,7 +48,11 @@ export function FaultMetrics({ detail = false }) {
           </div>
         ))}
       </dl>
-      {!detail && <p className="fault-unit">Clean-correct predictions that became wrong</p>}
+      {detail ? (
+        <p className="fault-unit">
+          <strong>Random single-bit flips across all stored weight bits:</strong> {baselinePercent(campaign.randomFlipRateAll)} of image evaluations went from correct to wrong ({baselinePercent(randomRateCleanCorrect)} among the {campaign.cleanCorrect} clean-correct images). Early-layer sign-bit flips were roughly {earlyToRandomRatio}× the random rate.
+        </p>
+      ) : <p className="fault-unit">Share of correct predictions that flipped to wrong</p>}
     </div>
   );
 }
@@ -143,7 +151,7 @@ export function RecoveryMath() {
         <p><strong>RHR component</strong> = clamp(70 − 15 × RHR z-score, 0, 100)</p>
         <p><strong>Recovery score</strong> = clamp(round(0.50 × HRV component + 0.25 × wake Body Battery + 0.25 × RHR component), 0, 100)</p>
       </div>
-      <p>The early fallback evaluated clamp(100 × 2.71828<sup>−0.5 × (z − 0.5)²</sup>, 10, 100). Its input was fixed at z = 1. The later prototype computes z from log morning RMSSD against up to 28 days of prior measurements, using a minimum standard deviation of 0.10 and a z-score range of −3 to +3.</p>
+      <p>The early fallback was approximately clamp(100 × exp(−0.5 × (z − 0.5)²), 10, 100). Its input was fixed at z = 1. The later prototype computes z from log morning RMSSD against up to 28 days of prior measurements, using a minimum standard deviation of 0.10 and a z-score range of −3 to +3.</p>
       <figure className="recovery-chart">
         <svg viewBox="0 0 447 224" role="img" aria-label="HRV score components. The historical bell curve peaks at z equals 0.5. Later scores are 10 below minus 1, 60 from minus 1 to minus 0.5, 85 from minus 0.5 through 1, 100 above 1 through 2, and 10 above 2.">
           {[0, 25, 50, 75, 100].map((tick) => (
