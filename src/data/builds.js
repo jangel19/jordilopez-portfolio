@@ -67,10 +67,10 @@ export const builds = [
     id: 'coop',
     name: 'Hardware engineering co-op',
     pitch:
-      'I work on test engineering and internal tooling, building software that removes manual steps from hardware work.',
-    role: 'Hardware Engineer (co-op), Teradyne',
+      'Sustaining engineering for semiconductor test instruments: test-software debugging, test-limit analysis, component qualification, and internal tool development.',
+    role: 'Hardware Engineering Co-op, Teradyne',
     dates: 'Jul 2026 – Present',
     status: 'ongoing',
-    stack: ['C#', '.NET', 'ASP.NET', 'SQLite', 'xUnit', 'Python', 'FastAPI', 'React', 'openpyxl'],
+    stack: ['C#', '.NET', 'ASP.NET Core', 'SQLite', 'Python', 'Qt', 'PowerShell', 'Git'],
   },
 ];
