@@ -1,13 +1,11 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
-import { startVisitorTracking } from './utils/visitorTracker.js'
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
 
-void startVisitorTracking()
+const root = document.getElementById('root');
+const path = root.dataset.path || window.location.pathname;
+const app = <StrictMode><App path={path} /></StrictMode>;
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

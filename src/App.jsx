@@ -1,131 +1,97 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { MotionConfig, motion, useReducedMotion } from 'framer-motion';
-import LandingSection from './components/LandingSection'
-import OwellFeature from './components/OwellFeature'
-import WearablesSection from './components/WearablesSection'
-import BuildsSection from './components/BuildsSection'
-import AboutSection from './components/AboutSection'
-import ProjectsSection from './components/ProjectsSection'
-import ExperienceSection from './components/ExperienceSection'
-import ContactSection from './components/ContactSection'
-import OwellPage from './components/OwellPage'
-import PCBGate from './components/PCBGate';
-import Topography from './components/Topography';
+import { useEffect } from 'react';
+import AboutSection from './components/AboutSection.jsx';
+import ContactSection from './components/ContactSection.jsx';
+import ExperienceSection from './components/ExperienceSection.jsx';
+import LandingSection from './components/LandingSection.jsx';
+import ProjectCard from './components/ProjectCard.jsx';
+import ProjectDetail from './components/ProjectDetail.jsx';
+import SiteHeader from './components/SiteHeader.jsx';
+import { featuredProjects, pages, selectedProjects, skills } from './data/projects.js';
 
-const GATE_ENABLED = true;
-const GATE_KEY = 'pcbGateCompleted';
-
-// The intro only plays on desktop-sized screens, without reduced motion,
-// and once per visitor. Any storage failure means "skip".
-const shouldPlayGate = () => {
-  try {
-    if (!GATE_ENABLED) return false;
-    if (window.innerWidth < 768) return false;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    if (window.location.hash) return false;
-    return window.localStorage.getItem(GATE_KEY) !== 'true';
-  } catch {
-    return false;
-  }
+const legacyAnchors = {
+  builds: 'projects', work: 'projects', wearables: 'projects', AboutSection: 'about',
+  research: 'imu-testbed-card', cact: 'imu-testbed-card', coop: 'experience', aim: 'experience', 'fault-sensitivity': 'experience',
 };
 
-const readHash = () => window.location.hash;
+function followFragment() {
+  const hash = window.location.hash.slice(1);
+  const page = pages.find(({ project }) => project && (project.id === hash || `/${project.id}` === hash));
+  if (page) {
+    window.location.replace(page.path);
+    return;
+  }
+  const target = legacyAnchors[hash];
+  if (target) {
+    window.history.replaceState(null, '', `#${target}`);
+    document.getElementById(target)?.scrollIntoView();
+  }
+}
 
-function App() {
-  const [showGate, setShowGate] = useState(shouldPlayGate);
-  const [hash, setHash] = useState(readHash);
-  const route = hash === '#/owell' ? 'owell' : 'home';
-  const reducedMotion = useReducedMotion();
-  const completeGate = useCallback(() => setShowGate(false), []);
-
-  // Mark as seen as soon as it starts so a reload mid-intro never replays it.
+function Home() {
   useEffect(() => {
-    if (!showGate) return;
-    try {
-      window.localStorage.setItem(GATE_KEY, 'true');
-    } catch {
-      // Readable storage can still reject writes (for example, a full quota).
-      setShowGate(false);
-    }
-  }, [showGate]);
-
-  useEffect(() => {
-    const onHashChange = () => {
-      setHash(readHash());
-      setShowGate(false);
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    followFragment();
+    window.addEventListener('hashchange', followFragment);
+    return () => window.removeEventListener('hashchange', followFragment);
   }, []);
 
-  // Scroll to top on page change, or to an in-page anchor like #builds.
-  useLayoutEffect(() => {
-    if (showGate) return;
-    // Wait for the destination view to mount before moving scroll and focus.
-    const frame = requestAnimationFrame(() => {
-      let id;
-      try { id = decodeURIComponent(hash.slice(1)); } catch { id = ''; }
-      const target = route === 'home' && id ? document.getElementById(id) : null;
-      const destination = target ?? document.querySelector('main h1');
-      if (destination) {
-        destination.tabIndex = -1;
-        destination.focus({ preventScroll: true });
-      }
-      if (target) target.scrollIntoView({ behavior: 'instant' });
-      else window.scrollTo({ top: 0, behavior: 'instant' });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [hash, route, showGate]);
-
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="App relative min-h-screen bg-[#0a0e27] text-[#e8eaf0]">
-        {!showGate && <Topography />}
-        {showGate ? (
-          <PCBGate key="gate" onComplete={completeGate} />
-        ) : (
-          <>
-            <a
-              href="#main-content"
-              className="skip-link"
-              onClick={(event) => {
-                event.preventDefault();
-                const main = document.getElementById('main-content');
-                main.focus({ preventScroll: true });
-                main.scrollIntoView({ behavior: 'instant' });
-              }}
-            >
-              Skip to content
-            </a>
-            <motion.main
-              key={route}
-              id="main-content"
-              tabIndex={-1}
-              initial={reducedMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-              className="relative z-10"
-            >
-              {route === 'owell' ? (
-                <OwellPage />
-              ) : (
-                <>
-                  <LandingSection />
-                  <OwellFeature />
-                  <WearablesSection />
-                  <BuildsSection />
-                  <ProjectsSection />
-                  <AboutSection />
-                  <ExperienceSection />
-                  <ContactSection />
-                </>
-              )}
-            </motion.main>
-          </>
-        )}
+    <>
+      <LandingSection />
+      <div className="shell">
+        <section id="featured" className="page-section">
+          <h2 className="visually-hidden">Featured work</h2>
+          <div className="featured-grid">
+            {featuredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
+          </div>
+        </section>
+        <section id="skills" className="page-section">
+          <h2>Skills</h2>
+          <div className="skills-grid">
+            {skills.map(([title, ...items]) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </section>
+        <ExperienceSection />
+        <section id="projects" className="page-section">
+          <h2>Selected work</h2>
+          <ul className="selected-list">
+            {selectedProjects.map((project) => (
+              <li id={project.id === 'imu-testbed' ? 'imu-testbed-card' : project.id} key={project.id}>
+                <h3><a href={project.href ?? project.github}>{project.title}</a></h3>
+                <p>{project.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <AboutSection />
+        <ContactSection />
       </div>
-    </MotionConfig>
+    </>
   );
 }
 
-export default App
+export default function App({ path = '/' }) {
+  const normalizedPath = path.endsWith('/') || path === '/404.html' ? path : `${path}/`;
+  const page = pages.find((item) => item.path === normalizedPath);
+  const home = path === '/';
+
+  return (
+    <>
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <SiteHeader home={home} />
+      <main id="main-content" tabIndex={-1}>
+        {home ? <Home /> : page?.project ? <ProjectDetail project={page.project} /> : (
+          <div className="detail shell">
+            <h1>Page not found</h1>
+            <a href="/">Return to the portfolio</a>
+          </div>
+        )}
+      </main>
+      <footer className="shell site-footer">© 2026 Jordi Lopez</footer>
+    </>
+  );
+}

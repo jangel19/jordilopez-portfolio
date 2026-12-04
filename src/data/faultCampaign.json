@@ -1,0 +1,81 @@
+{
+  "trials": 44000,
+  "images": 50,
+  "cleanCorrect": 32,
+  "tensors": 55,
+  "bits": 8,
+  "earlyWeights": 21064,
+  "totalWeightBytes": 721032,
+  "buckets": [
+    {
+      "depth": "stem_early",
+      "trials": 14400,
+      "signTrials": 1800,
+      "signHarm": 8709,
+      "propagation": {
+        "masked": 43065,
+        "attenuated": 4754,
+        "neutral": 45683,
+        "amplified": 626498,
+        "single_point": 0,
+        "head_only": 0
+      }
+    },
+    {
+      "depth": "middle",
+      "trials": 12000,
+      "signTrials": 1500,
+      "signHarm": 722,
+      "propagation": {
+        "masked": 69542,
+        "attenuated": 93,
+        "neutral": 16124,
+        "amplified": 514241,
+        "single_point": 0,
+        "head_only": 0
+      }
+    },
+    {
+      "depth": "late",
+      "trials": 14400,
+      "signTrials": 1800,
+      "signHarm": 323,
+      "propagation": {
+        "masked": 179137,
+        "attenuated": 356,
+        "neutral": 30597,
+        "amplified": 509910,
+        "single_point": 0,
+        "head_only": 0
+      }
+    },
+    {
+      "depth": "last_block",
+      "trials": 2400,
+      "signTrials": 300,
+      "signHarm": 12,
+      "propagation": {
+        "masked": 37234,
+        "attenuated": 0,
+        "neutral": 0,
+        "amplified": 0,
+        "single_point": 82766,
+        "head_only": 0
+      }
+    },
+    {
+      "depth": "head_only",
+      "trials": 800,
+      "signTrials": 100,
+      "signHarm": 0,
+      "propagation": {
+        "masked": 0,
+        "attenuated": 0,
+        "neutral": 0,
+        "amplified": 0,
+        "single_point": 0,
+        "head_only": 40000
+      }
+    }
+  ]
+}
